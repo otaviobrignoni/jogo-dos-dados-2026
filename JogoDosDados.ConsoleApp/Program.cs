@@ -4,14 +4,7 @@ internal class Program
 {
     private static void Main(string[] args)
     {
-        Console.WriteLine("=== Jogo de Corrida dos Dados ===");
-
-        int finishLine;
-        do
-        {
-            Console.Write("Escolha um valor para a linha de chegada (mínimo 10): ");
-        } while (!int.TryParse(Console.ReadLine(), out finishLine) || finishLine < 10);
-
+        int finishLine = ShowTrackSelectionMenu();
         int humanPlayers;
         do
         {
@@ -48,5 +41,59 @@ internal class Program
         GameLogic.ConfigureGame(finishLine);
         GameLogic.ShowEvents();
         GameLogic.Run();
+    }
+    static int ShowTrackSelectionMenu()
+    {
+        string[] options =
+        {
+        "Curta (10)",
+        "Padrão (30)",
+        "Longa (60)",
+        "Maratona (100)"
+    };
+
+        int[] values = { 10, 30, 60, 100 };
+
+        int selected = 0;
+
+        ConsoleKey key;
+
+        do
+        {
+            Console.Clear();
+
+            Console.WriteLine("=== Jogo de Corrida dos Dados ===\n");
+            Console.WriteLine("Escolha o tamanho da corrida:\n");
+
+            for (int i = 0; i < options.Length; i++)
+            {
+                if (i == selected)
+                {
+                    Console.ForegroundColor = ConsoleColor.Cyan;
+                    Console.WriteLine($"> {options[i]}");
+                    Console.ResetColor();
+                }
+                else
+                {
+                    Console.WriteLine($"  {options[i]}");
+                }
+            }
+
+            key = Console.ReadKey(true).Key;
+
+            switch (key)
+            {
+                case ConsoleKey.UpArrow:
+                    selected = (selected - 1 + options.Length) % options.Length;
+                    break;
+
+                case ConsoleKey.DownArrow:
+                    selected = (selected + 1) % options.Length;
+                    break;
+            }
+
+        } while (key != ConsoleKey.Enter);
+
+        return values[selected];
     }
 }
