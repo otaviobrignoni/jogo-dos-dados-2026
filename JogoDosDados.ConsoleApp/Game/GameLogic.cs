@@ -1,5 +1,3 @@
-using System.ComponentModel;
-using System.Reflection;
 using System.Security.Cryptography;
 
 namespace JogoDosDados.ConsoleApp.Game;
@@ -103,17 +101,23 @@ public static class GameLogic
                     break;
 
                 case EventType.Luck:
-                    if (!player.IsHuman)
-                    {
-                        Console.WriteLine("Ganho seguro: +1 casa.");
-                        player.UpdatePos(1);
-                        break;
-                    }
-                    Console.WriteLine("Casa da sorte! Você pode optar por um ganho seguro de +1 ou arriscar um efeito aleatório de -6 a +6.");
-                    Console.Write("Deseja arriscar? (S para confirmar): ");
-                    string choice = Console.ReadLine()?.Trim().ToUpperInvariant() ?? "";
 
-                    if (choice == "S")
+                    Console.WriteLine("Casa da sorte! Você pode optar por um ganho seguro de +1 ou arriscar um efeito aleatório de -6 a +6.");
+                    bool risk;
+
+                    if (player.IsHuman)
+                    {
+                        Console.Write("Deseja arriscar? (S para confirmar): ");
+                        string choice = Console.ReadLine()?.Trim().ToUpperInvariant() ?? "";
+                        risk = choice == "S";
+                    }
+                    else
+                    {
+                        risk = player.Position < Players.Max(p => p.Position);
+
+                        Console.WriteLine(risk ? "CPU decidiu arriscar…" : "CPU decidiu jogar seguro…");
+                    }
+                    if (risk)
                     {
                         int random = RandomNumberGenerator.GetInt32(-6, 7);
 
@@ -168,87 +172,6 @@ public static class GameLogic
         foreach (Event e in Events.OrderBy(e => e.Position))
         {
             Console.WriteLine($"Casa {e.Position}: {e.EventType.ToDescriptionString()}");
-        }
-    }
-}
-public class Player
-{
-    public Player(string name, bool isHuman)
-    {
-        Name = name;
-        IsHuman = isHuman;
-        Position = 0;
-        Score = 0;
-        ScoreMultiplier = 1;
-    }
-
-    public string Name;
-    public bool IsHuman;
-    public int Position;
-    public int Score;
-    public float ScoreMultiplier;
-
-    public void UpdatePos(int number)
-    {
-        if (Position + number < 0)
-            Position = 0;
-        else
-            Position += number;
-    }
-
-    public void UpdateScore(int amount)
-    {
-        Score += Convert.ToInt32(MathF.Round(amount * ScoreMultiplier, MidpointRounding.AwayFromZero));
-    }
-
-    public void IncreaseMultiplier()
-    {
-        ScoreMultiplier += 0.05f;
-    }
-
-    public void ResetMultiplier()
-    {
-        ScoreMultiplier = 1;
-    }
-}
-public class Event
-{
-    public Event(int pos, EventType eventType)
-    {
-        Position = pos;
-        EventType = eventType;
-    }
-
-    public int Position;
-    public EventType EventType;
-}
-
-public enum EventType
-{
-    [Description("Avanço Extra")]
-    Good,
-    [Description("Recuo")]
-    Bad,
-    [Description("Casa da Sorte")]
-    Luck
-}
-
-public static class EnumExtensions
-{
-    public static string ToDescriptionString(this Enum value)
-    {
-        FieldInfo fieldInfo = value.GetType().GetField(value.ToString())!;
-        DescriptionAttribute[] attributes = 
-            (DescriptionAttribute[])fieldInfo.GetCustomAttributes(typeof(DescriptionAttribute), false);
-
-        if (attributes != null && attributes.Length > 0)
-        {
-            return attributes[0].Description;
-        }
-        else
-        {
-            // Fallback to the default ToString() if no attribute is found
-            return value.ToString(); 
         }
     }
 }
