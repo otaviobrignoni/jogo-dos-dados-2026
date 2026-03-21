@@ -34,9 +34,4 @@ public class Player
     {
         ScoreMultiplier += 0.05f;
     }
-
-    public void ResetMultiplier()
-    {
-        ScoreMultiplier = 1;
-    }
 }

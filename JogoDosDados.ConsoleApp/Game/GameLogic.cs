@@ -139,9 +139,7 @@ public static class GameLogic
             }
         }
 
-        if (Players.Any(p => p != player && p.Position > player.Position))
-            player.ResetMultiplier();
-        else
+        if (player.Position == Players.Max(p => p.Position))
             player.IncreaseMultiplier();
 
         if (player.Position >= FinishLine)
