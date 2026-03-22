@@ -1,12 +1,18 @@
 ﻿namespace JogoDosDados.ConsoleApp;
 
-using JogoDosDados.ConsoleApp.Game;
+using static JogoDosDados.ConsoleApp.Game.GameLogic;
 using static Utils;
+
 internal class Program
 {
     private static void Main(string[] args)
     {
-        GameLogic.ConfigureGame();
-        GameLogic.Run();
+        while (true)
+        {
+            ConfigureGame();
+            Run();
+            if (!ContinuePrompt()) break;
+            else ResetGame();
+        }
     }
 }

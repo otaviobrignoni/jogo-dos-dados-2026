@@ -1,3 +1,5 @@
+using System.Runtime.InteropServices;
+
 namespace JogoDosDados.ConsoleApp;
 
 public static class Utils
@@ -24,6 +26,21 @@ public static class Utils
     {
         Console.WriteLine(msg ?? "\nPressione ENTER para continuar…");
         while (Console.ReadKey(true).Key != ConsoleKey.Enter) ;
+    }
+    public static bool ContinuePrompt()
+    {
+        Console.Clear();
+        Console.Write("\nPressione ENTER para jogar novamente ou ESC para sair…");
+        while (true)
+        {
+            ConsoleKey key = Console.ReadKey(true).Key;
+            switch (key)
+            {
+                case ConsoleKey.Enter: return true;
+                case ConsoleKey.Escape: return false;
+                default: break;
+            }
+        }
     }
     public static int GetInteger(string text)
     {

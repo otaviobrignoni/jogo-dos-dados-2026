@@ -8,7 +8,11 @@ public static class GameLogic
     public static int FinishLine;
     public static List<Player> Players = [];
     public static Event[] Events = [];
-
+    public static void ResetGame()
+    {
+        Players = [];
+        Events = [];
+    }
     public static void ConfigureGame()
     {
         FinishLine = ShowTrackSelectionMenu();
