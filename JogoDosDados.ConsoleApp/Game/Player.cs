@@ -2,17 +2,17 @@ namespace JogoDosDados.ConsoleApp.Game;
 
 public class Player
 {
-    public Player(string name, bool isHuman)
+    public Player(string name, bool isCPU)
     {
         Name = name;
-        IsHuman = isHuman;
+        IsCPU = isCPU;
         Position = 0;
         Score = 0;
         ScoreMultiplier = 1;
     }
 
     public string Name;
-    public bool IsHuman;
+    public bool IsCPU;
     public int Position;
     public int Score;
     public float ScoreMultiplier;
